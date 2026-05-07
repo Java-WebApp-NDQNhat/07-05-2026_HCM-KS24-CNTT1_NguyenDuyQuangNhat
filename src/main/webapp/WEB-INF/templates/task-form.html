@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Form</title>
+</head>
+<body>
+    <h1>Thêm mới Task</h1>
+
+    <form th:action="@{/add}" th:object="${taskItem}" method="post">
+        <div>
+            <label for="id">ID</label>
+            <input id="id" type="text" th:field="*{id}">
+            <div th:if="${#fields.hasErrors('id')}" th:errors="*{id}" style="color: red;"></div>
+        </div>
+
+        <div>
+            <label for="title">Title</label>
+            <input id="title" type="text" th:field="*{title}">
+            <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color: red;"></div>
+        </div>
+
+        <div>
+            <label for="deadline">Deadline</label>
+            <input id="deadline" type="date" th:field="*{deadline}">
+            <div th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}" style="color: red;"></div>
+        </div>
+
+        <div>
+            <label for="priority">Priority</label>
+            <input id="priority" type="text" th:field="*{priority}" placeholder="HIGH, MEDIUM, LOW">
+            <div th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}" style="color: red;"></div>
+        </div>
+
+        <button type="submit">Luu</button>
+        <a th:href="@{/tasks}">Quay lai</a>
+    </form>
+</body>
+</html>

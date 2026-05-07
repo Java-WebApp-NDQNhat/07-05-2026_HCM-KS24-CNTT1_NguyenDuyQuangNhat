@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task List</title>
+</head>
+<body>
+    <a th:href="@{/add}">Thêm mới Task</a>
+
+    <div th:if="${msg}">
+        <span th:text="${msg}" style="color: red;">loi...</span>
+    </div>
+
+    <table th:unless="${msg}">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Deadline</th>
+                <th>Priority</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="item : ${taskList}">
+                <td th:text="${item.id}"></td>
+                <td th:text="${item.title}"></td>
+                <td th:text="${item.deadline}"></td>
+                <td th:text="${item.priority}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
